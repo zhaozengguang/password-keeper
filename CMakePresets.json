@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host",
+      "displayName": "Host unit tests (gcc)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/host",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PK_BUILD_SIM": "ON",
+        "PK_BUILD_FIRMWARE": "OFF"
+      }
+    },
+    {
+      "name": "firmware",
+      "displayName": "STM32F4 cross build (arm-none-eabi-gcc)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/fw",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "MinSizeRel",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchain-arm-none-eabi.cmake",
+        "PK_BUILD_SIM": "OFF",
+        "PK_BUILD_FIRMWARE": "ON"
+      },
+      "environment": {}
+    }
+  ],
+  "buildPresets": [
+    { "name": "host", "configurePreset": "host" },
+    { "name": "firmware", "configurePreset": "firmware" }
+  ],
+  "testPresets": [
+    { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } }
+  ]
+}

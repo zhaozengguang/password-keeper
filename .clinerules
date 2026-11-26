@@ -1,0 +1,8 @@
+# Cline tool compatibility
+
+Cline 4.1.x on this machine registers the edit tool as `editor`.
+The legacy tool name `edit_file` is not available.
+
+When editing files in this project, always invoke `editor` with an absolute
+`path`, `old_text` and `new_text`. Never call `edit_file`; if such a call is
+rejected, retry the same edit using `editor`.
